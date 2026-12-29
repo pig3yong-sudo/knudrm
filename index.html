@@ -28,7 +28,7 @@ function draw(){
  if(!p)h+=`<p>이 건물은 위치를 확인하지 못해 거리를 계산할 수 없어요. <a target="_blank" rel="noopener" href="https://map.naver.com/p/search/${encodeURIComponent('경북대 '+b)}">네이버 지도에서 찾기</a></p>`;
  else{
   const R=K.dorm.map(d=>[d,dist(p[0],p[1],d[1],d[2])]).sort((x,y)=>x[1]-y[1]);
-  if(R[0][1]>1500)h+='<p>산격동 캠퍼스에서 떨어진 건물이에요. 동인동 쪽 기숙사(명의관)는 생활관에 문의하세요.</p>';
+  if(R[0][1]>1500)h+='<p>산격동 캠퍼스에서 떨어진 건물이에요.</p>';
   h+='<ol>'+R.map((r,i)=>`<li>${i+1}. ${r[0][0]}<span>${Math.round(r[1]/10)*10}m</span></li>`).join('')+'</ol>';
   if(R[0][1]<=1500){
    const pts=[[b,p[0],p[1]],...K.dorm],la=pts.map(q=>q[1]),lo=pts.map(q=>q[2]);
